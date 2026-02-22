@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharnikaa App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="iphone-wrapper">
+        <div class="iphone-frame">
+            <!-- Hardware Buttons -->
+            <div class="button mute"></div>
+            <div class="button vol-up"></div>
+            <div class="button vol-down"></div>
+            <div class="button power"></div>
+
+            <div class="screen">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="time" id="status-time">9:41</div>
+                    <div class="dynamic-island">
+                        <div class="camera"></div>
+                    </div>
+                    <div class="status-icons">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                </div>
+
+                <!-- Header Logo -->
+                <header class="app-header">
+                    <img src="assets/logo.png" alt="Tharnikaa" class="logo-img">
+                </header>
+
+                <!-- Top Tab Bar (Dock) -->
+                <nav class="dock">
+                    <button class="nav-item active" onclick="switchTab('calculator')">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calc</span>
+                    </button>
+                    <button class="nav-item" onclick="switchTab('calendar')">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Cal</span>
+                    </button>
+                    <button class="nav-item" onclick="switchTab('reminders')">
+                        <i class="fas fa-list-ul"></i>
+                        <span>Tasks</span>
+                    </button>
+                </nav>
+
+                <!-- Scrollable Content Area -->
+                <main class="content-area">
+
+                    <!-- Section: Calculator -->
+                    <section id="calculator" class="app-section active">
+                        <h2>Calculator</h2>
+                        <div class="calculator-ui">
+                            <div class="calc-display" id="calc-display">0</div>
+                            <div class="calc-keypad">
+                                <button class="btn-gray" onclick="clearCalc()">AC</button>
+                                <button class="btn-gray" onclick="toggleSign()">+/-</button>
+                                <button class="btn-gray" onclick="percent()">%</button>
+                                <button class="btn-orange" onclick="setOp('/')">÷</button>
+                                <button class="btn-dark" onclick="appendNum('7')">7</button>
+                                <button class="btn-dark" onclick="appendNum('8')">8</button>
+                                <button class="btn-dark" onclick="appendNum('9')">9</button>
+                                <button class="btn-orange" onclick="setOp('*')">×</button>
+                                <button class="btn-dark" onclick="appendNum('4')">4</button>
+                                <button class="btn-dark" onclick="appendNum('5')">5</button>
+                                <button class="btn-dark" onclick="appendNum('6')">6</button>
+                                <button class="btn-orange" onclick="setOp('-')">−</button>
+                                <button class="btn-dark" onclick="appendNum('1')">1</button>
+                                <button class="btn-dark" onclick="appendNum('2')">2</button>
+                                <button class="btn-dark" onclick="appendNum('3')">3</button>
+                                <button class="btn-orange" onclick="setOp('+')">+</button>
+                                <button class="btn-dark span-2" onclick="appendNum('0')">0</button>
+                                <button class="btn-dark" onclick="appendNum('.')">.</button>
+                                <button class="btn-orange" onclick="calculate()">=</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section: Calendar -->
+                    <section id="calendar" class="app-section">
+                        <h2>Calendar</h2>
+                        <div class="calendar-ui card">
+                            <div class="calendar-header">
+                                <button onclick="changeMonth(-1)">&lt;</button>
+                                <h3 id="month-year-display">January 2026</h3>
+                                <button onclick="changeMonth(1)">&gt;</button>
+                            </div>
+                            <div class="weekdays">
+                                <div>S</div>
+                                <div>M</div>
+                                <div>T</div>
+                                <div>W</div>
+                                <div>T</div>
+                                <div>F</div>
+                                <div>S</div>
+                            </div>
+                            <div class="days" id="calendar-days">
+                                <!-- JS will populate this -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section: Reminders -->
+                    <section id="reminders" class="app-section">
+                        <h2>Reminders</h2>
+                        <div class="reminders-ui card">
+                            <div class="add-reminder-form">
+                                <div class="input-group">
+                                    <input type="text" id="rem-subject" placeholder="Subject (e.g., Math)"
+                                        class="neu-inset">
+                                </div>
+                                <div class="input-group">
+                                    <textarea id="rem-task" placeholder="Task Assigned" class="neu-inset"
+                                        rows="2"></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <input type="datetime-local" id="rem-deadline" class="neu-inset">
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="rem-resources" placeholder="Resources (Links/Books)"
+                                        class="neu-inset">
+                                </div>
+                                <button onclick="addReminder()" class="add-btn-neu">Add Task</button>
+                            </div>
+                            <ul class="reminder-list" id="reminder-list">
+                                <!-- JS will populate this -->
+                            </ul>
+                        </div>
+                    </section>
+                </main>
+
+
+
+                <!-- Home Indicator -->
+                <div class="home-indicator"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
